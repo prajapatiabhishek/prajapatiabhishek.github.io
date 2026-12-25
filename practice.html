@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the mistake in a patent report, Abhishek Prajapati</title>
+<meta name="description" content="Six short patent cases. Find the mistake in each report and see the reasoning.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#14284B;--soft:#4A5B78;--rule:#C5D0DE;--mark:#FFE45C;--blue:#1D4FB8;--sheet:#EEF3F9;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.125rem/1.55 "Source Sans 3",sans-serif}
+.wrap{max-width:72rem;margin:0 auto;padding-inline:1.5rem}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:Besley,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+p{margin:0;max-width:66ch}
+header{padding-block:1.4rem 2.5rem}
+header h1{margin-top:2.5rem}
+header p{margin-top:1.1rem;font-size:1.25rem}
+button{font:600 1.05rem/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:.7rem 1rem;min-height:44px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--sheet)}
+.case{background:var(--sheet);padding-block:2.2rem}
+.sheet{background:#fff;border:1.5px solid var(--ink);padding:1.6rem;margin-top:1rem}
+.quote{font:500 1.2rem/1.5 Besley,serif;margin-top:.9rem}
+.quote mark{background:var(--mark);color:inherit}
+.opts{display:grid;gap:.7rem;margin-top:1.4rem;max-width:50rem}
+.opts button:disabled{color:var(--soft);border-color:var(--rule);cursor:default}
+.opts button.right:disabled{background:var(--mark);color:var(--ink);border-color:var(--ink)}
+.opts button.picked:disabled:not(.right){border:1.5px dashed var(--ink);color:var(--ink)}
+.why{border-top:1.5px solid var(--ink);margin-top:1.5rem;padding-top:1.2rem}
+.why h3{font-size:1.25rem;margin-bottom:.4rem}
+.next{margin-top:1.2rem;background:var(--ink);color:#fff}
+.next:hover:not(:disabled){background:var(--blue)}
+.find{padding-top:3rem}
+.find .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.find button[aria-pressed=true]{background:var(--ink);color:#fff}
+.find .out{margin-top:1.2rem;font-size:1.2rem;min-height:4rem}
+footer{margin-top:3rem;padding-block:2rem;border-top:1.5px solid var(--ink)}
+footer p+p{margin-top:.6rem}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="./">Abhishek Prajapati</a><h1>Spot the mistake</h1><p>Six short cases. Each patent report reaches the wrong conclusion. Can you see why?</p></header>
+<main>
+<div class="case"><div class="wrap">
+<h2 id="n" tabindex="-1" style="outline:0"></h2>
+<div class="sheet"><p id="facts"></p><p class="quote" id="said"></p><div class="opts" id="opts"></div><div class="why" id="why" aria-live="polite" hidden></div></div>
+</div></div>
+<section class="wrap find"><h2>Which patent study do you need?</h2><div class="row" id="need"></div><p class="out" id="out" aria-live="polite">Pick the situation closest to yours.</p></section>
+</main>
+<footer><div class="wrap"><p>The cases are invented and simplified. This is general information, not legal advice, and laws differ by country.</p><p>&copy; 2026 Abhishek Prajapati. All rights reserved. <a href="legal.html">Legal notice and copyright</a></p></div></footer>
+<script>
+const C=[
+["Patentability","Document A shows features 1, 2 and 3 of the invention. Document B shows feature 4. No document shows all four.","Claim 1 is not novel over document A combined with document B.",["Document B should have been searched first.","Novelty is judged against one document at a time.","Three features out of four are enough to defeat novelty."],1,"To defeat novelty, one document must show every feature. Combining A and B is an inventive step question: did a skilled person have a reason to put them together?","patentability"],
+["Freedom to operate","The product leaves out one element of the only independent claim in a patent that is in force.","One element is missing, so there is no risk.",["The product can never infringe if it is cheaper.","Missing elements don't matter in FTO.","Equivalents and related pending applications still need checking."],2,"A missing element is good news, because literal infringement looks unlikely. But some countries also protect equivalents, and a pending family member could be granted with different claims.","fto"],
+["Freedom to operate","A company has its own granted patent on a new device and plans to launch it next year.","We own a patent on this device, so we are free to sell it.",["A patent lets you stop others. It doesn't give you permission to sell.","The patent must first be ten years old.","Only the product's name needs to be checked."],0,"An improvement can be patentable and still fall inside someone else's broader patent. The company needs an FTO study of other people's claims in each launch country.","fto"],
+["Patent landscape","The chart shows filings rising for eight years, then dropping sharply in the last year.","Companies are losing interest in this technology.",["The chart should have used a different color.","Filings always fall in the ninth year.","Recent applications are mostly not published yet."],2,"Applications are usually published about 18 months after their earliest filing date. The latest period is incomplete, so mark it on the chart and don't read it as a trend.","landscape"],
+["Invalidity","A strong scientific paper came out two months before the patent's filing date, but after its claimed priority date.","The paper was published before filing, so it is prior art.",["Scientific papers can never be prior art.","The priority date must be checked for that claim first.","Two months is too short to count."],1,"If the claim is entitled to the earlier priority date, the paper generally came too late. If the priority document doesn't support that claim, the paper may count after all. Check this claim by claim.","invalidity"],
+["Patentability","No matching patents were found. The inventor mentions that he presented the full device at a public conference last month. Nothing has been filed.","No prior art was found. File when convenient.",["The inventor's own talk may count against the application.","Conference talks are always confidential.","Only patents can count as prior art."],0,"In many countries, an inventor's own public disclosure can destroy novelty. Some allow a grace period, but the rules and time limits differ. This needs a patent attorney now, not later.","patentability"]];
+const $=i=>document.getElementById(i);let k=0,score=0;
+function draw(focus){const c=C[k];$("n").textContent="Case "+(k+1)+" of "+C.length+": "+c[0];$("facts").textContent=c[1];$("said").replaceChildren("The report says: ",Object.assign(document.createElement("mark"),{textContent:c[2]}));$("why").hidden=true;$("why").replaceChildren();$("opts").replaceChildren(...c[3].map((t,i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>answer(i);return b}));if(focus)$("n").focus()}
+function answer(i){const c=C[k],ok=i===c[4];if(ok)score++;[...$("opts").children].forEach((b,j)=>{b.disabled=true;if(j===c[4])b.classList.add("right");if(j===i)b.classList.add("picked")});const h=document.createElement("h3");h.textContent=ok?"Correct":"Not quite. The highlighted answer is the mistake.";const p=document.createElement("p");p.textContent=c[5]+" ";const a=document.createElement("a");a.href="guides.html#"+c[6];a.textContent="Read the guide";p.append(a);const n=document.createElement("button");n.type="button";n.className="next";n.textContent=k<C.length-1?"Next case":"See my score";n.onclick=()=>{if(k<C.length-1){k++;draw(true)}else end()};$("why").replaceChildren(h,p,n);$("why").hidden=false}
+function end(){$("n").textContent="You scored "+score+" out of "+C.length;$("facts").textContent=score===C.length?"You caught every mistake.":"The guides explain the points you missed.";$("said").replaceChildren();$("why").hidden=true;const b=document.createElement("button");b.type="button";b.textContent="Try again";b.onclick=()=>{k=0;score=0;draw(true)};$("opts").replaceChildren(b);$("n").focus()}
+const N=[["I have a new idea","Start with a patentability search, before you show the idea to anyone outside a confidentiality agreement.","patentability","Patentability guide"],["I'm about to launch a product","You need a freedom to operate study for each launch country, early enough to change the design if you have to.","fto","FTO guide"],["A competitor's patent is in my way","First check whether your product falls inside its claims. If it does, an invalidity search is one option.","invalidity","Invalidity guide"],["I'm planning where to invest in R&D","A patent landscape shows who is active and where there may be room.","landscape","Landscape guide"]];
+N.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x[0];b.setAttribute("aria-pressed","false");b.onclick=()=>{[...$("need").children].forEach(o=>o.setAttribute("aria-pressed",o===b));const a=document.createElement("a");a.href="guides.html#"+x[2];a.textContent=x[3];$("out").replaceChildren(x[1]+" ",a)};$("need").append(b)});
+draw();
+</script>
+</body>
+</html>
